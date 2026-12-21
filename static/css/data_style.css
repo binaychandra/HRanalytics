@@ -1,0 +1,49 @@
+/* Data view: toolbar with the dataset name and the table below it. */
+.data-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    border-radius: 10px 10px 0 0;
+    background-color: rgb(135, 167, 167);
+}
+
+.data-toolbar-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.data-toolbar-label i { margin-right: 6px; }
+
+.data-toolbar-meta {
+    font-size: 0.85rem;
+    color: #24373d;
+}
+
+.data-toolbar-download {
+    margin-left: auto;
+}
+
+.data-table-wrap {
+    padding: 10px;
+    border-radius: 0 0 10px 10px;
+    background-color: #f1f1f1;
+}
+
+div.dataTables_wrapper {
+    margin: 0 auto;
+}
+
+.page-item.active .page-link {
+    z-index: 1;
+    color: #fff;
+    background-color: #84888d;
+    border-color: #929ba4;
+}
+
+@media (max-width: 575.98px) {
+    .data-toolbar-download {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,83 @@
+{% extends 'lay_side.html' %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/validate_style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/data_style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/chat_style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/workspace_style.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/pinboard_style.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Middle portion: shows whichever view is selected in the right ribbon -->
+<div class="workspace" id="workspace" data-dataset="{{ dataset }}" data-label="{{ dataset_label }}" data-view="{{ view }}" data-start="{{ start_date }}" data-end="{{ end_date }}">
+    {% if is_table %}
+    <section class="ws-panel" id="panel-data" data-view="data"{% if view != 'data' %} hidden{% endif %}>
+        {% include 'partials/data_panel.html' %}
+    </section>
+    {% endif %}
+
+    <section class="ws-panel" id="panel-validate" data-view="validate"{% if view != 'validate' %} hidden{% endif %}>
+        <div class="validate-toolbar" data-export-ignore>
+            <span class="validate-toolbar-label"><i class="fas fa-clipboard-check"></i> {{ dataset_label }} validation</span>
+            <button type="button" class="btn btn-light validate-toolbar-download" id="downloadReportBtn" title="Download the validation page, charts and pinned insights as an HTML file">
+                <i class="fas fa-download mr-2"></i> Download report
+            </button>
+        </div>
+        {% include 'partials/validate_' ~ dataset ~ '.html' %}
+        {% if is_table %}
+        <!-- Cards added from the Ask Bot answers ("Add to Validate"); filled in by pinboard.js -->
+        <section class="pinboard dashboard-content" id="pinboard" data-dataset="{{ dataset }}" hidden>
+            <div class="container">
+                <div class="pinboard-head">
+                    <h3 class="h3" style="font-weight: bolder;">Pinned insights</h3>
+                    <p class="pinboard-hint" data-export-ignore>Answers added from Ask Bot. Use the buttons on a card to rename, resize, reorder or remove it.</p>
+                </div>
+                <div class="pin-grid"></div>
+            </div>
+        </section>
+        {% endif %}
+    </section>
+
+
+    {% if is_table %}
+    <section class="ws-panel" id="panel-chat" data-view="chat"{% if view != 'chat' %} hidden{% endif %}>
+        {% include 'partials/chat_panel.html' %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block ribbon %}
+<!-- Right ribbon: choose what the middle portion shows -->
+<nav class="right-ribbon" aria-label="Workspace views">
+    <button type="button" class="ribbon-btn{% if view == 'data' %} active{% endif %}" data-view="data"
+            aria-pressed="{{ 'true' if view == 'data' else 'false' }}" title="Data display"{% if not is_table %} disabled{% endif %}>
+        <i class="fas fa-table"></i><span>Data</span>
+    </button>
+    <button type="button" class="ribbon-btn{% if view == 'validate' %} active{% endif %}" data-view="validate"
+            aria-pressed="{{ 'true' if view == 'validate' else 'false' }}" title="Validate and analyse">
+        <i class="fas fa-clipboard-check"></i><span>Validate</span>
+    </button>
+    <button type="button" class="ribbon-btn{% if view == 'chat' %} active{% endif %}" data-view="chat"
+            aria-pressed="{{ 'true' if view == 'chat' else 'false' }}" title="Ask the bot a question"{% if not is_table %} disabled{% endif %}>
+        <i class="fas fa-robot"></i><span>Ask Bot</span>
+    </button>
+</nav>
+{% endblock %}
+
+{% block javascript %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="{{ url_for('static', filename='js/validate_script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat_format.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chat_client.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pinboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/report_export.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+{% endblock %}

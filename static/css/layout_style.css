@@ -1,0 +1,271 @@
+/* .navbar {
+    background-color: black;
+} */
+
+/* .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 0.5)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+*/
+
+/* .navbar-toggler {
+    border-color: rgba(255, 18, 18, 0.5);
+} */
+
+/* .navbar-nav .nav-link {
+    padding: 0.5rem 0.75rem;
+    margin-left: 10px;
+    color: rgb(221, 234, 239);
+} */
+
+/* .navbar-nav .nav-link:hover {
+    color: rgb(234, 128, 41);
+} */
+
+/* .navbar-nav .nav-link.active {
+    font-weight: bold;  
+}  */
+/* 
+.navbar-nav .nav-link.active {
+    font-weight: bold !important;
+    color: rgb(235, 80, 13) !important;
+    background-color: red;
+  } */
+
+/* .navbar-brand {
+    padding-left: 100px;
+} */
+
+:root {
+    --navbar-h: 56px;
+    --sidebar-w: 100px;
+    --ribbon-w: 88px;
+    --ribbon-bar-h: 62px;
+}
+
+/* Navbar: padding scales with the screen instead of fixed 70px/110px offsets.
+   .navbar.site-navbar outranks Bootstrap's .navbar { position: relative }, which loads after this file. */
+.navbar.site-navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+    background-color: rgb(17, 67, 86);
+}
+
+.navbar.site-navbar > .container-fluid {
+    padding-left: clamp(12px, 4vw, 70px);
+    padding-right: clamp(12px, 4vw, 70px);
+}
+
+/* Page body sits below the fixed navbar; the sidebar (if any) takes its own column */
+.page-body {
+    margin-top: var(--navbar-h);
+    padding: 0;
+    min-height: calc(100vh - var(--navbar-h));
+}
+
+.page-main {
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px clamp(12px, 3vw, 40px);
+}
+
+/* Left dataset ribbon and right view ribbon each take their own column */
+.has-sidebar .page-main,
+.has-ribbon .page-main {
+    width: auto;
+}
+
+.has-sidebar .page-main {
+    margin-left: var(--sidebar-w);
+}
+
+.has-ribbon .page-main {
+    margin-right: var(--ribbon-w);
+}
+
+/* Left dataset ribbon: icon plus dataset name, always visible */
+.left_tblsidebar {
+    position: fixed;
+    top: var(--navbar-h);
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 8px 0;
+    background-color: cadetblue;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.left_tblsidebar .nav {
+    width: 100%;
+}
+
+.val_leftsidebarcls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+    padding: 10px 4px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.val_leftsidebarcls i {
+    font-size: 1.25rem;
+}
+
+.val_leftsidebarcls:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    text-decoration: none;
+}
+
+.val_leftsidebarcls.active {
+    background-color: rgba(0, 0, 0, 0.28);
+    box-shadow: inset 3px 0 0 #ffc107;
+    font-weight: 600;
+}
+
+/* Right view ribbon: Data / Validate / Ask Bot */
+.right-ribbon {
+    position: fixed;
+    top: var(--navbar-h);
+    right: 0;
+    bottom: 0;
+    width: var(--ribbon-w);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 16px 8px 0;
+    background-color: rgb(17, 67, 86);
+    overflow-y: auto;
+    z-index: 1;
+}
+
+.ribbon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 4px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #d6e4ea;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ribbon-btn i {
+    font-size: 1.25rem;
+}
+
+.ribbon-btn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.ribbon-btn.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: inset -3px 0 0 #ffc107;
+    color: #fff;
+    font-weight: 600;
+}
+
+.ribbon-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.ribbon-btn:focus-visible,
+.val_leftsidebarcls:focus-visible {
+    outline: 2px solid #ffc107;
+    outline-offset: 1px;
+}
+
+@media (max-width: 767.98px) {
+    .has-sidebar .page-main {
+        margin-left: 0;
+    }
+
+    /* Space for the bottom bar that replaces the right ribbon */
+    .has-ribbon .page-main {
+        margin-right: 0;
+        padding-bottom: calc(var(--ribbon-bar-h) + 16px);
+    }
+
+    /* Dataset ribbon becomes a horizontal strip under the navbar */
+    .left_tblsidebar {
+        position: static;
+        width: 100%;
+        padding: 6px 8px;
+        flex-direction: row;
+        justify-content: center;
+        overflow: visible;
+    }
+
+    .left_tblsidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .val_leftsidebarcls {
+        flex-direction: row;
+        margin: 0 4px;
+        padding: 6px 12px;
+    }
+
+    .val_leftsidebarcls i {
+        font-size: 1rem;
+    }
+
+    .val_leftsidebarcls.active {
+        box-shadow: inset 0 -3px 0 #ffc107;
+    }
+
+    /* View ribbon becomes a bottom tab bar */
+    .right-ribbon {
+        top: auto;
+        left: 0;
+        width: 100%;
+        height: var(--ribbon-bar-h);
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 6px 8px;
+        overflow: visible;
+        z-index: 1040;
+    }
+
+    .ribbon-btn {
+        flex: 1 1 0;
+        justify-content: center;
+    }
+
+    .ribbon-btn.active {
+        box-shadow: inset 0 3px 0 #ffc107;
+    }
+}
+
+.disabled {
+    pointer-events: none;  /* Disable click events */
+    opacity: 0.6;         /* Visually indicate disabled state */
+}

@@ -1,0 +1,255 @@
+/* Validate toolbar, pinned insight cards, and the "Add to Validate" dialog. Palette follows the app theme. */
+:root {
+    --pin-teal: 17, 67, 86;
+}
+
+/* ---------- Validate toolbar (same look as the Data toolbar) ---------- */
+.validate-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgb(135, 167, 167);
+}
+
+.validate-toolbar-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.validate-toolbar-label i { margin-right: 6px; }
+
+.validate-toolbar-download { margin-left: auto; }
+
+@media (max-width: 575.98px) {
+    .validate-toolbar-download { margin-left: 0; }
+}
+
+/* ---------- Pinned insights ---------- */
+.pinboard { margin-top: 24px; }
+
+.pinboard-head { margin-bottom: 12px; }
+.pinboard-head h3 { margin-bottom: 2px; }
+.pinboard-hint { margin: 0; color: #5a6b73; font-size: 0.85rem; }
+
+.pin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pin-full { grid-column: 1 / -1; }
+
+@media (max-width: 991.98px) {
+    .pin-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pin-card .card {
+    height: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pin-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.pin-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: rgb(var(--pin-teal));
+    overflow-wrap: anywhere;
+}
+
+.pin-tools {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+.pin-tool {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #6b7c84;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.pin-tool:hover:not(:disabled) { background: rgba(var(--pin-teal), 0.1); color: rgb(var(--pin-teal)); }
+.pin-tool[data-action="remove"]:hover:not(:disabled) { color: #a4384a; }
+.pin-tool:disabled { opacity: 0.3; cursor: default; }
+.pin-tool:focus-visible { outline: 2px solid rgb(var(--pin-teal)); outline-offset: 1px; }
+
+.pin-question { margin: 0 0 6px; color: #5a6b73; font-size: 0.85rem; font-style: italic; }
+.pin-note { margin: 0 0 10px; }
+.pin-footer { margin-top: 10px; color: #8a979d; font-size: 0.78rem; }
+
+.pin-chart { position: relative; height: 300px; }
+.pin-full .pin-chart { height: 360px; }
+
+.pin-content { overflow-x: auto; font-size: 0.92rem; }
+.pin-content > :first-child { margin-top: 0; }
+.pin-content > :last-child { margin-bottom: 0; }
+.pin-content p { margin: 0 0 0.5rem; }
+.pin-content ul,
+.pin-content ol { padding-left: 1.25rem; }
+.pin-content table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.pin-content th,
+.pin-content td { padding: 4px 8px; border: 1px solid rgba(var(--pin-teal), 0.2); text-align: left; }
+.pin-content th { background: rgba(135, 167, 167, 0.35); }
+.pin-content code { padding: 1px 5px; border-radius: 4px; background: rgba(var(--pin-teal), 0.08); font-size: 0.8rem; }
+
+/* ---------- Add to Validate dialog ---------- */
+.pin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(17, 67, 86, 0.35);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.pin-modal[hidden] { display: none; }
+
+.pin-modal-box {
+    width: min(480px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    background: rgba(250, 252, 252, 0.96);
+    box-shadow: 0 12px 36px rgba(var(--pin-teal), 0.25);
+    color: #1f3a44;
+}
+
+.pin-modal-heading { margin: 0 0 14px; font-weight: 600; color: rgb(var(--pin-teal)); }
+
+.pin-field {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pin-optional { font-weight: 400; color: #6b7c84; }
+
+.pin-field input[type="text"],
+.pin-field textarea,
+.pin-field select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid rgba(var(--pin-teal), 0.25);
+    border-radius: 8px;
+    background: #fff;
+    color: #1f3a44;
+    font-size: 0.92rem;
+    font-weight: 400;
+}
+
+.pin-field input:focus,
+.pin-field textarea:focus,
+.pin-field select:focus {
+    outline: none;
+    border-color: rgb(var(--pin-teal));
+    box-shadow: 0 0 0 3px rgba(var(--pin-teal), 0.15);
+}
+
+.pin-modal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 16px;
+}
+
+.pin-modal-row .pin-field { flex: 1 1 150px; }
+
+.pin-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.pin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.pin-btn {
+    padding: 7px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.pin-btn-primary { background: rgb(var(--pin-teal)); color: #fff; }
+.pin-btn-primary:hover { background: rgb(12, 50, 65); }
+.pin-btn-ghost { background: transparent; border-color: rgba(var(--pin-teal), 0.3); color: rgb(var(--pin-teal)); }
+.pin-btn-ghost:hover { background: rgba(var(--pin-teal), 0.08); }
+.pin-btn:focus-visible { outline: 2px solid #ffc107; outline-offset: 2px; }
+
+/* ---------- Toast ---------- */
+.pin-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 2100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgb(var(--pin-teal));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pin-toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.pin-toast-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #ffc107;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+    /* Stay above the bottom view bar */
+    .pin-toast { bottom: calc(var(--ribbon-bar-h, 62px) + 16px); }
+}

@@ -1,0 +1,18 @@
+/* Workspace: the middle portion that hosts the Data, Validate and Ask Bot panels. */
+.workspace {
+    /* Height available to a full-height panel (chat): viewport minus navbar and page padding */
+    --ws-panel-h: calc(100vh - var(--navbar-h) - 32px);
+    --ws-panel-h: calc(100dvh - var(--navbar-h) - 32px);
+}
+
+.ws-panel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 767.98px) {
+    .workspace {
+        /* Also leave room for the dataset strip (~56px) and the bottom view bar */
+        --ws-panel-h: calc(100vh - var(--navbar-h) - 56px - var(--ribbon-bar-h) - 32px);
+        --ws-panel-h: calc(100dvh - var(--navbar-h) - 56px - var(--ribbon-bar-h) - 32px);
+    }
+}

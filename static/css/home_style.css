@@ -1,0 +1,92 @@
+/* Home page: a centred card that fills the viewport height and stacks on small screens. */
+.home-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--navbar-h, 56px) - 32px);
+}
+
+.home-card {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1000px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+.home-hero {
+    flex: 1 1 380px;
+    min-height: 320px;
+    background-color: #fff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.home-form {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(20px, 4vw, 44px);
+}
+
+.home-title {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+}
+
+.date-range-box {
+    width: 100%;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.date-range-caret {
+    position: relative;
+    top: 50%;
+    float: right;
+    margin-right: 0;
+    transform: translateY(-50%);
+}
+
+.home-help-link {
+    align-self: flex-start;
+    margin-top: 18px;
+    color: rgb(17, 67, 86);
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(17, 67, 86, 0.45);
+}
+
+.home-help-link:hover {
+    color: #0b6e8a;
+    text-decoration: none;
+    border-bottom-style: solid;
+}
+
+.home-help-link i { margin-right: 4px; }
+
+@media (max-width: 767.98px) {
+    .home-wrapper {
+        align-items: flex-start;
+    }
+
+    .home-hero {
+        flex-basis: 100%;
+        min-height: 200px;
+    }
+
+    .home-form {
+        flex-basis: 100%;
+    }
+}

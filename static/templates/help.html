@@ -1,0 +1,707 @@
+{% extends 'lay_side.html' %}
+
+{% block title %}Help &amp; Documentation - LE_Web{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/help_style.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="help-page" id="helpPage" data-audience="all">
+
+    <header class="help-hero">
+        <div>
+            <h1>Help &amp; Documentation</h1>
+            <p>What the HR Analytics app does, how the data flows through it, and how it is built.</p>
+        </div>
+        <div class="help-audience" role="group" aria-label="Choose your view of the documentation">
+            <span class="help-audience-label">Show me</span>
+            <button type="button" class="help-aud-btn active" data-audience="all" aria-pressed="true">Everything</button>
+            <button type="button" class="help-aud-btn" data-audience="business" aria-pressed="false"><i class="fas fa-briefcase"></i> Business</button>
+            <button type="button" class="help-aud-btn" data-audience="technical" aria-pressed="false"><i class="fas fa-code"></i> Technical</button>
+        </div>
+    </header>
+
+    <div class="help-layout">
+        <nav class="help-toc" aria-label="On this page">
+            <p class="help-toc-title">On this page</p>
+            <ul>
+                <li><a href="#overview"><i class="fas fa-circle-info"></i>What is this app?</a></li>
+                <li class="aud-b"><a href="#getting-started"><i class="fas fa-rocket"></i>Getting started</a></li>
+                <li class="aud-b"><a href="#views"><i class="fas fa-layer-group"></i>What you can do</a></li>
+                <li class="aud-b"><a href="#validation-guide"><i class="fas fa-palette"></i>Reading the validation chart</a></li>
+                <li class="aud-b"><a href="#ask-tips"><i class="fas fa-lightbulb"></i>Getting good answers</a></li>
+                <li><a href="#data"><i class="fas fa-database"></i>The data</a></li>
+                <li><a href="#architecture"><i class="fas fa-sitemap"></i>Architecture diagram</a></li>
+                <li><a href="#sequence-diagrams"><i class="fas fa-timeline"></i>Sequence diagrams</a></li>
+                <li class="aud-t"><a href="#routes"><i class="fas fa-route"></i>Pages and routes</a></li>
+                <li class="aud-t"><a href="#askbot-pipeline"><i class="fas fa-robot"></i>How Ask Bot works</a></li>
+                <li class="aud-t"><a href="#data-layer"><i class="fas fa-server"></i>Data layer</a></li>
+                <li class="aud-t"><a href="#frontend"><i class="fas fa-laptop-code"></i>Frontend and browser storage</a></li>
+                <li class="aud-t"><a href="#config"><i class="fas fa-gear"></i>Configuration and running</a></li>
+                <li class="aud-t"><a href="#security"><i class="fas fa-lock"></i>Security notes</a></li>
+                <li><a href="#limitations"><i class="fas fa-triangle-exclamation"></i>Good to know</a></li>
+                <li><a href="#glossary"><i class="fas fa-book"></i>Glossary</a></li>
+            </ul>
+        </nav>
+
+        <div class="help-content">
+
+            <!-- ============ Overview ============ -->
+            <section id="overview" class="help-section">
+                <h2><i class="fas fa-circle-info"></i>What is this app?</h2>
+                <p>The <strong>HR Analytics app</strong> lets analysts look at HR and learning data in one place. You choose a period and the
+                    datasets you care about, then you can <strong>browse</strong> the records, <strong>check their quality</strong>, and
+                    <strong>ask questions in plain English</strong> to get answers or charts. Anything useful can be pinned to a validation page and
+                    <strong>downloaded as a report</strong> to share.</p>
+
+                <div class="help-cards">
+                    <div class="help-card"><i class="fas fa-table"></i><h3>Browse</h3><p>Search, sort and page through every record of a dataset.</p></div>
+                    <div class="help-card"><i class="fas fa-clipboard-check"></i><h3>Validate</h3><p>See how complete and consistent each column is, with key figures and charts.</p></div>
+                    <div class="help-card"><i class="fas fa-robot"></i><h3>Ask</h3><p>Type a question and the AI assistant answers with text, a table or a chart.</p></div>
+                    <div class="help-card"><i class="fas fa-file-arrow-down"></i><h3>Share</h3><p>Pin answers to the validation page and download everything as one HTML report.</p></div>
+                </div>
+
+                <p class="aud-t help-note"><strong>For technical readers:</strong> a Flask (Python) web app that reads SQLite, builds chart data with pandas, and uses
+                    LangChain with Azure OpenAI for the chat assistant. The browser side is plain JavaScript with Chart.js, DataTables and Bootstrap.</p>
+            </section>
+
+            <!-- ============ Getting started ============ -->
+            <section id="getting-started" class="help-section aud-b">
+                <h2><i class="fas fa-rocket"></i>Getting started</h2>
+                <ol class="help-steps">
+                    <li><span class="step-no">1</span><div><h3><i class="fas fa-house"></i>Choose what to look at</h3>
+                        <p>On the <a href="{{ url_for('hometest') }}">Home page</a>, pick a date range (it starts as the last month) and tick
+                        <strong>Workforce</strong>, <strong>Badges</strong> or both. Press <em>Submit</em>.</p></div></li>
+                    <li><span class="step-no">2</span><div><h3><i class="fas fa-table-columns"></i>Open the workspace</h3>
+                        <p>The workspace opens on your first dataset. The <strong>left ribbon</strong> switches dataset (Workforce, Badges, Misc);
+                        the <strong>right ribbon</strong> switches what you see: Data, Validate or Ask Bot.</p></div></li>
+                    <li><span class="step-no">3</span><div><h3><i class="fas fa-magnifying-glass"></i>Explore and check</h3>
+                        <p>Use <strong>Data</strong> to scan the records, <strong>Validate</strong> to see data quality, and <strong>Ask Bot</strong>
+                        to ask your own questions.</p></div></li>
+                    <li><span class="step-no">4</span><div><h3><i class="fas fa-thumbtack"></i>Keep what matters</h3>
+                        <p>Under any answer, press <strong>Add to Validate</strong>, give it a title and it becomes a card on the Validate page.</p></div></li>
+                    <li><span class="step-no">5</span><div><h3><i class="fas fa-share-nodes"></i>Share</h3>
+                        <p>On the Validate page press <strong>Download report</strong> to save the whole page, charts and your pinned cards,
+                        as a single HTML file that opens in any browser, even offline.</p></div></li>
+                </ol>
+            </section>
+
+            <!-- ============ Views ============ -->
+            <section id="views" class="help-section aud-b">
+                <h2><i class="fas fa-layer-group"></i>What you can do</h2>
+                <div class="help-table-wrap">
+                <table class="help-table">
+                    <thead><tr><th>View</th><th>What you get</th><th>Typical use</th></tr></thead>
+                    <tbody>
+                        <tr><td><i class="fas fa-table"></i><strong>Data</strong></td><td>The full table with search, column sorting and paging (25 rows per page by default).</td><td>Spot-check records, find a specific employee or value.</td></tr>
+                        <tr><td><i class="fas fa-clipboard-check"></i><strong>Validate</strong></td><td>Key figures (employees, records, features), the data-quality chart, and a few analysis cards and charts.</td><td>Judge whether the data is good enough to rely on.</td></tr>
+                        <tr><td><i class="fas fa-robot"></i><strong>Ask Bot</strong></td><td>A chat where you ask about the selected dataset. Answers can be formatted text, tables or charts.</td><td>Quick questions without building a report by hand.</td></tr>
+                        <tr><td><i class="fas fa-thumbtack"></i><strong>Pinned insights</strong></td><td>Answers you added from Ask Bot, shown as titled cards at the bottom of Validate. You can rename, resize, reorder or remove them.</td><td>Build a short story around the data.</td></tr>
+                        <tr><td><i class="fas fa-file-arrow-down"></i><strong>Download report</strong></td><td>One HTML file containing the Validate page and your pinned cards, stamped with the date and period.</td><td>Share with colleagues who do not use the app.</td></tr>
+                        <tr><td><i class="fas fa-layer-group"></i><strong>Misc</strong></td><td>A cross-dataset page showing how well records line up between datasets.</td><td>Decide which datasets can be combined.</td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </section>
+
+            <!-- ============ Validation guide ============ -->
+            <section id="validation-guide" class="help-section aud-b">
+                <h2><i class="fas fa-palette"></i>Reading the validation chart</h2>
+                <p>Each bar is one column of the dataset. <strong>Good data</strong> extends to the <strong>right</strong>; every kind of problem extends to the
+                    <strong>left</strong>, so a short left side means a healthy column. Colours go from soft sand (mild) to deep wine (serious).</p>
+                <div class="help-legend">
+                    <div><span class="swatch" style="background: rgba(79, 140, 143, 0.9)"></span><strong>Good Data</strong> &ndash; passes every check.</div>
+                    <div><span class="swatch" style="background: rgba(222, 193, 140, 0.9)"></span><strong>Null Values</strong> &ndash; the value is empty.</div>
+                    <div><span class="swatch" style="background: rgba(209, 148, 108, 0.9)"></span><strong>Pattern Issue</strong> &ndash; the value does not follow the expected format.</div>
+                    <div><span class="swatch" style="background: rgba(184, 107, 98, 0.9)"></span><strong>DataType Issue</strong> &ndash; text where a number is expected, or the like.</div>
+                    <div><span class="swatch" style="background: rgba(130, 70, 84, 0.9)"></span><strong>Found Negative Values</strong> &ndash; negative where it is not allowed.</div>
+                    <div><span class="swatch" style="background: rgba(143, 127, 160, 0.9)"></span><strong>Not Datetime</strong> &ndash; expected a date but it cannot be read as one.</div>
+                    <div><span class="swatch" style="background: rgba(150, 165, 172, 0.9)"></span><strong>Unknown value</strong> &ndash; not in the list of allowed values.</div>
+                    <div><span class="swatch" style="background: rgba(205, 216, 217, 0.9)"></span><strong>Column_unavailable</strong> &ndash; the column is missing from the dataset.</div>
+                </div>
+                <p class="help-note"><i class="fas fa-lightbulb"></i><strong>Rule of thumb:</strong> look for long bars on the left of a column you plan to use; those are the ones to fix or question first.</p>
+            </section>
+
+            <!-- ============ Ask tips ============ -->
+            <section id="ask-tips" class="help-section aud-b">
+                <h2><i class="fas fa-lightbulb"></i>Getting good answers from Ask Bot</h2>
+                <ul class="help-list help-list-icons">
+                    <li><i class="fas fa-table-columns"></i>Ask about the dataset you have open (the chat header shows <em>Asking about: Workforce</em>).</li>
+                    <li><i class="fas fa-hand-pointer"></i>Not sure what to ask? Click a chip under <em>Try asking</em>: the question is loaded into the message box, then press send. You can edit it first, and hide the chips with <em>Hide</em>.</li>
+                    <li><i class="fas fa-bullseye"></i>Be specific about what to measure and how to group it.</li>
+                    <li><i class="fas fa-chart-pie"></i>Say what you want back: <em>"as a table"</em>, <em>"as a bar chart"</em>, <em>"as a doughnut chart"</em>.</li>
+                </ul>
+                <div class="help-examples">
+                    <span><i class="fas fa-comment-dots"></i>How many employees are in each department? Show as a table.</span>
+                    <span><i class="fas fa-comment-dots"></i>Show a bar chart of employee count by department.</span>
+                    <span><i class="fas fa-comment-dots"></i>What is the average age by department?</span>
+                    <span><i class="fas fa-comment-dots"></i>Summarise attrition by department.</span>
+                    <span><i class="fas fa-comment-dots"></i>Show a doughnut chart of badges by pillar.</span>
+                </div>
+                <p class="help-note help-note-warn"><i class="fas fa-triangle-exclamation"></i><strong>Always sanity-check AI answers.</strong> The assistant writes and runs its own calculations; for numbers that
+                    matter, compare with the Data view or ask the same question a second way.</p>
+            </section>
+
+            <!-- ============ Data ============ -->
+            <section id="data" class="help-section">
+                <h2><i class="fas fa-database"></i>The data</h2>
+                <div class="help-table-wrap">
+                <table class="help-table">
+                    <thead><tr><th>Dataset</th><th>What it represents</th><th>Size today</th></tr></thead>
+                    <tbody>
+                        <tr><td><i class="fas fa-users"></i><strong>Workforce</strong></td><td>One row per employee record: demographics, department, job and tenure information, attrition flag, and the employee identifier <code>EmpID</code>.</td><td>1,029 rows &middot; 35 columns</td></tr>
+                        <tr><td><i class="fas fa-award"></i><strong>Badges</strong></td><td>One row per badge: who earned or started it (<code>EmpID</code>), badge type, status, domain and pillar.</td><td>1,000 rows &middot; 15 columns</td></tr>
+                        <tr><td><i class="fas fa-layer-group"></i><strong>Misc</strong></td><td>Not a table: a comparison of how many employees appear in more than one dataset.</td><td>Sample figures</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p><strong>Key identifier:</strong> <code>EmpID</code> is the unique employee ID. It is what links Workforce and Badges, and it drives the
+                    <em>Employee Count</em> figure (distinct EmpIDs) versus <em>Record Count</em> (all rows).</p>
+                <p class="help-note"><i class="fas fa-circle-info"></i><strong>Current data is a prototype set</strong> stored locally. The period chosen on Home is recorded and shown in the
+                    report header, but it does not yet filter the rows.</p>
+            </section>
+
+            <!-- ============ Architecture ============ -->
+            <section id="architecture" class="help-section">
+                <h2><i class="fas fa-sitemap"></i>Architecture diagram</h2>
+                <p>Four layers, from what the user sees down to where data lives. Dashed boxes are external services.</p>
+                <figure class="help-figure">
+                    <svg viewBox="0 0 1000 640" role="img" aria-labelledby="archTitle archDesc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="archTitle">Application architecture</title>
+                        <desc id="archDesc">The browser talks to the Flask application, which uses Python helper modules to read the SQLite database and validation workbook and to call Azure OpenAI.</desc>
+                        <defs>
+                            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
+                            </marker>
+                        </defs>
+
+                        <!-- layers -->
+                        <rect class="d-layer" x="10" y="10" width="980" height="135" rx="12"/>
+                        <rect class="d-layer" x="10" y="170" width="980" height="130" rx="12"/>
+                        <rect class="d-layer" x="10" y="325" width="980" height="125" rx="12"/>
+                        <rect class="d-layer" x="10" y="475" width="980" height="155" rx="12"/>
+                        <text class="d-layer-label" x="972" y="34" text-anchor="end">1 &middot; BROWSER (what the user sees)</text>
+                        <text class="d-layer-label" x="972" y="194" text-anchor="end">2 &middot; FLASK APPLICATION (app.py)</text>
+                        <text class="d-layer-label" x="972" y="349" text-anchor="end">3 &middot; PYTHON HELPERS (utilities/)</text>
+                        <text class="d-layer-label" x="972" y="499" text-anchor="end">4 &middot; DATA AND SERVICES</text>
+
+                        <!-- layer 1 -->
+                        <rect class="d-box" x="40" y="50" width="200" height="75" rx="8"/>
+                        <text class="d-title" x="140" y="80">Home page</text>
+                        <text class="d-sub" x="140" y="100">date range + datasets</text>
+
+                        <rect class="d-box" x="270" y="50" width="300" height="75" rx="8"/>
+                        <text class="d-title" x="420" y="80">Workspace</text>
+                        <text class="d-sub" x="420" y="100">Data &middot; Validate &middot; Ask Bot</text>
+
+                        <rect class="d-box d-browser" x="610" y="50" width="170" height="75" rx="8"/>
+                        <text class="d-title" x="695" y="80">Pinned insights</text>
+                        <text class="d-sub" x="695" y="100">kept in this browser</text>
+
+                        <rect class="d-box d-browser" x="810" y="50" width="160" height="75" rx="8"/>
+                        <text class="d-title" x="890" y="80">Report download</text>
+                        <text class="d-sub" x="890" y="100">one HTML file</text>
+
+                        <!-- layer 2 -->
+                        <rect class="d-box d-flask" x="40" y="210" width="290" height="75" rx="8"/>
+                        <text class="d-title" x="185" y="240">Page routes</text>
+                        <text class="d-sub" x="185" y="260">/home &middot; /workspace/&lt;dataset&gt; &middot; /help</text>
+
+                        <rect class="d-box d-flask" x="360" y="210" width="290" height="75" rx="8"/>
+                        <text class="d-title" x="505" y="240">AI route</text>
+                        <text class="d-sub" x="505" y="260">/get_val_llmresponse (text or chart)</text>
+
+                        <rect class="d-box d-flask" x="680" y="210" width="290" height="75" rx="8"/>
+                        <text class="d-title" x="825" y="240">Session</text>
+                        <text class="d-sub" x="825" y="260">chosen datasets and date range</text>
+
+                        <!-- layer 3 -->
+                        <rect class="d-box d-py" x="40" y="365" width="290" height="70" rx="8"/>
+                        <text class="d-title" x="185" y="395">plotting.py</text>
+                        <text class="d-sub" x="185" y="415">chart and validation data builders</text>
+
+                        <rect class="d-box d-py" x="360" y="365" width="290" height="70" rx="8"/>
+                        <text class="d-title" x="505" y="395">langhelper.py</text>
+                        <text class="d-sub" x="505" y="415">LangChain planner + pandas agent</text>
+
+                        <rect class="d-box d-py" x="680" y="365" width="290" height="70" rx="8"/>
+                        <text class="d-title" x="825" y="395">sqlite_connector.py</text>
+                        <text class="d-sub" x="825" y="415">database helpers and data seeding</text>
+
+                        <!-- layer 4 -->
+                        <rect class="d-box d-data" x="40" y="535" width="210" height="75" rx="8"/>
+                        <text class="d-title" x="145" y="565">validation_sheet.xlsx</text>
+                        <text class="d-sub" x="145" y="585">data-quality results</text>
+
+                        <rect class="d-box d-data" x="285" y="535" width="270" height="75" rx="8"/>
+                        <text class="d-title" x="420" y="565">SQLite &middot; database.db</text>
+                        <text class="d-sub" x="420" y="585">workforce &middot; badges tables</text>
+
+                        <rect class="d-box d-ext" x="590" y="535" width="190" height="75" rx="8"/>
+                        <text class="d-title" x="685" y="565">Azure OpenAI</text>
+                        <text class="d-sub" x="685" y="585">language model (external)</text>
+
+                        <rect class="d-box d-ext" x="805" y="535" width="165" height="75" rx="8"/>
+                        <text class="d-title" x="887" y="565">Power BI</text>
+                        <text class="d-sub" x="887" y="585">shown on /dashboard</text>
+
+                        <!-- arrows: browser -> flask -->
+                        <line class="d-arrow" x1="140" y1="125" x2="140" y2="210" marker-end="url(#arr)"/>
+                        <text class="d-note" x="150" y="172">submit filters</text>
+                        <line class="d-arrow" x1="330" y1="125" x2="280" y2="210" marker-end="url(#arr)"/>
+                        <text class="d-note" x="252" y="150" text-anchor="end">open pages</text>
+                        <line class="d-arrow" x1="480" y1="125" x2="505" y2="210" marker-end="url(#arr)"/>
+                        <text class="d-note" x="508" y="172">questions</text>
+                        <line class="d-arrow d-dash" x1="570" y1="88" x2="610" y2="88" marker-end="url(#arr)"/>
+                        <line class="d-arrow d-dash" x1="780" y1="88" x2="810" y2="88" marker-end="url(#arr)"/>
+
+                        <!-- flask -> python -->
+                        <line class="d-arrow" x1="185" y1="285" x2="185" y2="365" marker-end="url(#arr)"/>
+                        <line class="d-arrow" x1="505" y1="285" x2="505" y2="365" marker-end="url(#arr)"/>
+
+                        <!-- python -> data -->
+                        <line class="d-arrow" x1="120" y1="435" x2="120" y2="535" marker-end="url(#arr)"/>
+                        <line class="d-arrow" x1="260" y1="435" x2="340" y2="535" marker-end="url(#arr)"/>
+                        <line class="d-arrow" x1="440" y1="435" x2="430" y2="535" marker-end="url(#arr)"/>
+                        <line class="d-arrow" x1="590" y1="435" x2="660" y2="535" marker-end="url(#arr)"/>
+                        <line class="d-arrow" x1="760" y1="435" x2="540" y2="535" marker-end="url(#arr)"/>
+                        <text class="d-note" x="632" y="496">prompts / answers</text>
+                    </svg>
+                    <figcaption>Solid arrows are requests and data reads. The two short dashed arrows show what you can do in the browser after using the
+                        workspace: pin an answer, then download the report. Neither needs the server.</figcaption>
+                </figure>
+
+                <div class="help-legend help-legend-inline">
+                    <div><span class="swatch sw-browser"></span>Browser</div>
+                    <div><span class="swatch sw-flask"></span>Flask application</div>
+                    <div><span class="swatch sw-py"></span>Python helpers</div>
+                    <div><span class="swatch sw-data"></span>Data files</div>
+                    <div><span class="swatch sw-ext"></span>External service</div>
+                </div>
+            </section>
+
+            <!-- ============ Sequence diagrams ============ -->
+            <section id="sequence-diagrams" class="help-section">
+                <h2><i class="fas fa-timeline"></i>Sequence diagrams</h2>
+                <p>Time runs from top to bottom. Each vertical dashed line is a part of the system; solid arrows are requests and dashed arrows are replies.</p>
+                <div class="help-legend help-legend-inline">
+                    <div><svg class="seq-key" viewBox="0 0 40 10" aria-hidden="true"><line class="s-call" x1="0" y1="5" x2="40" y2="5"/></svg>Request / action</div>
+                    <div><svg class="seq-key" viewBox="0 0 40 10" aria-hidden="true"><line class="s-ret" x1="0" y1="5" x2="40" y2="5"/></svg>Reply</div>
+                    <div><svg class="seq-key" viewBox="0 0 40 14" aria-hidden="true"><path class="s-call" d="M0 2 H30 V12 H0"/></svg>Step inside one part</div>
+                </div>
+
+                <h3><i class="fas fa-house"></i>1. From Home to a filled workspace</h3>
+                <p>What happens between pressing <em>Submit</em> on Home and seeing the Data, Validate and Ask Bot views.</p>
+                <figure class="help-figure">
+                    <svg viewBox="0 0 1000 515" role="img" aria-labelledby="seq1Title seq1Desc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="seq1Title">Sequence: opening the workspace</title>
+                        <desc id="seq1Desc">The browser posts the filters to Flask, which stores them in the session and redirects. Flask then reads the table from SQLite and the validation results from the workbook and returns one page.</desc>
+                        <defs>
+                            <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
+                            </marker>
+                        </defs>
+
+                        <!-- lifelines -->
+                        <line class="s-life" x1="125" y1="64" x2="125" y2="500"/>
+                        <line class="s-life" x1="375" y1="64" x2="375" y2="500"/>
+                        <line class="s-life" x1="625" y1="64" x2="625" y2="500"/>
+                        <line class="s-life" x1="875" y1="64" x2="875" y2="500"/>
+
+                        <!-- participants -->
+                        <rect class="d-box d-browser" x="30" y="8" width="190" height="54" rx="8"/>
+                        <text class="d-title" x="125" y="31">Browser</text>
+                        <text class="d-sub" x="125" y="49">Home and Workspace</text>
+                        <rect class="d-box d-flask" x="280" y="8" width="190" height="54" rx="8"/>
+                        <text class="d-title" x="375" y="31">Flask app</text>
+                        <text class="d-sub" x="375" y="49">app.py</text>
+                        <rect class="d-box d-data" x="530" y="8" width="190" height="54" rx="8"/>
+                        <text class="d-title" x="625" y="31">SQLite</text>
+                        <text class="d-sub" x="625" y="49">database.db</text>
+                        <rect class="d-box d-data" x="780" y="8" width="190" height="54" rx="8"/>
+                        <text class="d-title" x="875" y="31">Validation workbook</text>
+                        <text class="d-sub" x="875" y="49">validation_sheet.xlsx</text>
+
+                        <!-- messages -->
+                        <line class="s-call" x1="125" y1="110" x2="373" y2="110" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="249" y="102" text-anchor="middle">1 &middot; POST /home (dates, datasets)</text>
+
+                        <path class="s-call" d="M375 140 H411 V162 H377" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="421" y="156">2 &middot; keep the choices in the session</text>
+
+                        <line class="s-ret" x1="373" y1="200" x2="127" y2="200" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="249" y="192" text-anchor="middle">3 &middot; redirect to the first dataset</text>
+
+                        <line class="s-call" x1="125" y1="240" x2="373" y2="240" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="249" y="232" text-anchor="middle">4 &middot; GET /workspace/&lt;dataset&gt;</text>
+
+                        <line class="s-call" x1="375" y1="280" x2="623" y2="280" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="499" y="272" text-anchor="middle">5 &middot; read the table</text>
+                        <line class="s-ret" x1="623" y1="312" x2="377" y2="312" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="499" y="304" text-anchor="middle">6 &middot; rows</text>
+
+                        <line class="s-call" x1="375" y1="352" x2="873" y2="352" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="750" y="344" text-anchor="middle">7 &middot; read the validation results</text>
+                        <line class="s-ret" x1="873" y1="384" x2="377" y2="384" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="750" y="376" text-anchor="middle">8 &middot; % per column and category</text>
+
+                        <line class="s-ret" x1="373" y1="428" x2="127" y2="428" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="249" y="420" text-anchor="middle">9 &middot; one page with all three views</text>
+
+                        <path class="s-call" d="M125 456 H161 V478 H127" marker-end="url(#arr3)"/>
+                        <text class="s-text" x="171" y="472">10 &middot; the right ribbon shows one view at a time</text>
+                    </svg>
+                    <figcaption>All three views are built on the server in one go; switching between Data, Validate and Ask Bot afterwards happens in the browser only.</figcaption>
+                </figure>
+
+                <div class="aud-t">
+                <h3><i class="fas fa-robot"></i>2. Asking a question in Ask Bot</h3>
+                <p>The planner reads a small sample, the pandas agent does the maths on the full table, and the browser draws the result.</p>
+                <figure class="help-figure">
+                    <svg viewBox="0 0 1000 650" role="img" aria-labelledby="seq2Title seq2Desc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="seq2Title">Sequence: Ask Bot question and answer</title>
+                        <desc id="seq2Desc">The browser sends a question to Flask. The langhelper module reads a sample from SQLite, asks Azure OpenAI to plan, runs a pandas agent over the full table, and returns text or chart data that the browser renders.</desc>
+                        <defs>
+                            <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
+                            </marker>
+                        </defs>
+
+                        <line class="s-life" x1="90" y1="64" x2="90" y2="635"/>
+                        <line class="s-life" x1="290" y1="64" x2="290" y2="635"/>
+                        <line class="s-life" x1="500" y1="64" x2="500" y2="635"/>
+                        <line class="s-life" x1="710" y1="64" x2="710" y2="635"/>
+                        <line class="s-life" x1="910" y1="64" x2="910" y2="635"/>
+
+                        <!-- execution frame -->
+                        <rect class="s-frame" x="440" y="318" width="545" height="170" rx="6"/>
+                        <text class="s-frame-label" x="450" y="336">Executor: text &rarr; chat_with_df, chart &rarr; pandas agent</text>
+
+                        <rect class="d-box d-browser" x="15" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="90" y="31">Browser</text>
+                        <text class="d-sub" x="90" y="49">chat_client.js</text>
+                        <rect class="d-box d-flask" x="215" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="290" y="31">Flask app</text>
+                        <text class="d-sub" x="290" y="49">app.py</text>
+                        <rect class="d-box d-py" x="425" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="500" y="31">langhelper.py</text>
+                        <text class="d-sub" x="500" y="49">planner + agent</text>
+                        <rect class="d-box d-ext" x="635" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="710" y="31">Azure OpenAI</text>
+                        <text class="d-sub" x="710" y="49">language model</text>
+                        <rect class="d-box d-data" x="835" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="910" y="31">SQLite</text>
+                        <text class="d-sub" x="910" y="49">database.db</text>
+
+                        <line class="s-call" x1="90" y1="100" x2="288" y2="100" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="189" y="92" text-anchor="middle">1 &middot; GET question + dataset</text>
+                        <line class="s-call" x1="290" y1="140" x2="498" y2="140" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="394" y="132" text-anchor="middle">2 &middot; generate_graphdata()</text>
+
+                        <line class="s-call" x1="500" y1="180" x2="908" y2="180" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="800" y="172" text-anchor="middle">3 &middot; read the table</text>
+                        <line class="s-ret" x1="908" y1="212" x2="502" y2="212" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="800" y="204" text-anchor="middle">4 &middot; rows (first 5 used)</text>
+
+                        <line class="s-call" x1="500" y1="254" x2="708" y2="254" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="604" y="246" text-anchor="middle">5 &middot; planner prompt + rows</text>
+                        <line class="s-ret" x1="708" y1="294" x2="502" y2="294" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="604" y="286" text-anchor="middle">6 &middot; steps, label, type</text>
+
+                        <line class="s-call" x1="500" y1="360" x2="908" y2="360" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="800" y="352" text-anchor="middle">7 &middot; load the full table</text>
+                        <line class="s-call" x1="500" y1="396" x2="708" y2="396" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="604" y="388" text-anchor="middle">8 &middot; agent asks for code</text>
+                        <line class="s-ret" x1="708" y1="424" x2="502" y2="424" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="604" y="416" text-anchor="middle">9 &middot; pandas code</text>
+                        <path class="s-call" d="M500 440 H536 V462 H502" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="546" y="456">10 &middot; run it, build the reply data</text>
+
+                        <line class="s-ret" x1="498" y1="522" x2="292" y2="522" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="394" y="514" text-anchor="middle">11 &middot; text or chart data</text>
+                        <line class="s-ret" x1="288" y1="562" x2="92" y2="562" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="189" y="554" text-anchor="middle">12 &middot; JSON reply</text>
+                        <path class="s-call" d="M90 584 H126 V606 H92" marker-end="url(#arr4)"/>
+                        <text class="s-text" x="136" y="600">13 &middot; show text or draw a chart, offer Add to Validate</text>
+                    </svg>
+                    <figcaption>If a step fails, the reply in step 12 is a short text message with <code>success: false</code> instead of chart data.</figcaption>
+                </figure>
+                </div>
+
+                <h3><i class="fas fa-thumbtack"></i>3. Pinning an answer and downloading the report</h3>
+                <p>Everything here happens in your browser; the server is not involved.</p>
+                <figure class="help-figure">
+                    <svg viewBox="0 0 1000 455" role="img" aria-labelledby="seq3Title seq3Desc" xmlns="http://www.w3.org/2000/svg">
+                        <title id="seq3Title">Sequence: pin an answer and download the report</title>
+                        <desc id="seq3Desc">The user presses Add to Validate, fills in the dialog, and the pin is saved in local storage. Pressing Download report builds one HTML file from the Validate panel.</desc>
+                        <defs>
+                            <marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
+                            </marker>
+                        </defs>
+
+                        <line class="s-life" x1="90" y1="64" x2="90" y2="440"/>
+                        <line class="s-life" x1="290" y1="64" x2="290" y2="440"/>
+                        <line class="s-life" x1="500" y1="64" x2="500" y2="440"/>
+                        <line class="s-life" x1="710" y1="64" x2="710" y2="440"/>
+                        <line class="s-life" x1="910" y1="64" x2="910" y2="440"/>
+
+                        <rect class="d-box d-browser" x="15" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="90" y="31">You</text>
+                        <text class="d-sub" x="90" y="49">in the browser</text>
+                        <rect class="d-box d-browser" x="215" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="290" y="31">Ask Bot chat</text>
+                        <text class="d-sub" x="290" y="49">chat_client.js</text>
+                        <rect class="d-box d-browser" x="425" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="500" y="31">Pin dialog</text>
+                        <text class="d-sub" x="500" y="49">pinboard.js</text>
+                        <rect class="d-box d-data" x="635" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="710" y="31">localStorage</text>
+                        <text class="d-sub" x="710" y="49">le_pins_&lt;dataset&gt;</text>
+                        <rect class="d-box d-browser" x="835" y="8" width="150" height="54" rx="8"/>
+                        <text class="d-title" x="910" y="31">Report builder</text>
+                        <text class="d-sub" x="910" y="49">report_export.js</text>
+
+                        <line class="s-call" x1="90" y1="105" x2="288" y2="105" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="189" y="97" text-anchor="middle">1 &middot; Add to Validate</text>
+                        <line class="s-call" x1="290" y1="145" x2="498" y2="145" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="394" y="137" text-anchor="middle">2 &middot; open the dialog</text>
+                        <line class="s-call" x1="90" y1="185" x2="498" y2="185" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="395" y="177" text-anchor="middle">3 &middot; title, size, Save</text>
+                        <line class="s-call" x1="500" y1="225" x2="708" y2="225" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="604" y="217" text-anchor="middle">4 &middot; store the pin (sanitised)</text>
+                        <line class="s-ret" x1="498" y1="265" x2="92" y2="265" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="295" y="257" text-anchor="middle">5 &middot; the card appears on Validate</text>
+
+                        <line class="s-call" x1="90" y1="312" x2="908" y2="312" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="560" y="304" text-anchor="middle">6 &middot; Download report</text>
+                        <path class="s-call" d="M910 340 H874 V362 H908" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="864" y="356" text-anchor="end">7 &middot; copy the Validate panel, charts to images</text>
+                        <line class="s-ret" x1="908" y1="404" x2="92" y2="404" marker-end="url(#arr5)"/>
+                        <text class="s-text" x="500" y="396" text-anchor="middle">8 &middot; validation_report_&lt;dataset&gt;_&lt;date&gt;.html</text>
+                    </svg>
+                    <figcaption>Pins are tied to this browser. The downloaded report is a single self-contained file that opens offline.</figcaption>
+                </figure>
+            </section>
+
+            <!-- ============ Routes ============ -->
+            <section id="routes" class="help-section aud-t">
+                <h2><i class="fas fa-route"></i>Pages and routes</h2>
+                <p><strong>Typical request flow:</strong> <code>/home</code> (POST) stores the date range and datasets in the Flask <em>session</em> and redirects to
+                    <code>/workspace</code>, which redirects to <code>/workspace/&lt;dataset&gt;</code>. That page reads the table from SQLite, builds the data and
+                    validation context, and renders all three views at once; the right ribbon only shows or hides them in the browser.</p>
+                <div class="help-table-wrap">
+                <table class="help-table help-table-compact">
+                    <thead><tr><th>Route</th><th>Method</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/</code></td><td>GET</td><td>Redirects to <code>/home</code>.</td></tr>
+                        <tr><td><code>/home</code></td><td>GET, POST</td><td>Filter form. POST keeps only <code>workforce</code> / <code>badges</code>, saves them and the dates in the session.</td></tr>
+                        <tr><td><code>/workspace</code></td><td>GET</td><td>Redirects to the first selected dataset, keeping <code>?view=</code>.</td></tr>
+                        <tr><td><code>/workspace/&lt;dataset&gt;</code></td><td>GET</td><td><code>workforce</code>, <code>badges</code> or <code>miscellaneous</code>; <code>?view=data|validate|chat</code>. 404 for any other name.</td></tr>
+                        <tr><td><code>/get_val_llmresponse</code></td><td>GET</td><td>Ask Bot. Params <code>msg</code>, <code>table_selected</code>. Returns JSON: text or Chart.js data.</td></tr>
+                        <tr><td><code>/get_llmresponse</code></td><td>GET</td><td>Text-only chat endpoint (not used by the current UI).</td></tr>
+                        <tr><td><code>/dashboard</code></td><td>GET</td><td>Embeds a Power BI report (placeholder URL).</td></tr>
+                        <tr><td><code>/help</code></td><td>GET</td><td>This page.</td></tr>
+                        <tr><td><code>/data</code>, <code>/chat</code>, <code>/stats.html</code>, <code>/validate_&lt;dataset&gt;</code></td><td>GET</td><td>Old addresses; redirect into the workspace.</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p class="help-note"><i class="fas fa-lock"></i>Dataset names are checked against an allow-list before any SQL is built, and unknown names return 404.</p>
+            </section>
+
+            <!-- ============ Ask Bot pipeline ============ -->
+            <section id="askbot-pipeline" class="help-section aud-t">
+                <h2><i class="fas fa-robot"></i>How Ask Bot works</h2>
+                <p>A two-stage "planner then coder" design keeps answers grounded in the real table. The model only sees a small sample of rows (the first five);
+                    the calculations themselves are run by pandas on the server.</p>
+                <figure class="help-figure">
+                    <svg viewBox="0 0 1000 250" role="img" aria-labelledby="botTitle" xmlns="http://www.w3.org/2000/svg">
+                        <title id="botTitle">Ask Bot pipeline</title>
+                        <defs>
+                            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                <path d="M0 0 L10 5 L0 10 z" class="d-arrowhead"/>
+                            </marker>
+                        </defs>
+                        <rect class="d-box d-browser" x="10" y="85" width="140" height="80" rx="8"/>
+                        <text class="d-title" x="80" y="118">Your question</text>
+                        <text class="d-sub" x="80" y="138">in the chat</text>
+
+                        <rect class="d-box d-flask" x="185" y="70" width="180" height="110" rx="8"/>
+                        <text class="d-title" x="275" y="100">1. Planner</text>
+                        <text class="d-sub" x="275" y="120">LLM reads 5 sample rows</text>
+                        <text class="d-sub" x="275" y="138">and picks the steps and</text>
+                        <text class="d-sub" x="275" y="156">answer type</text>
+
+                        <rect class="d-box d-py" x="410" y="20" width="200" height="80" rx="8"/>
+                        <text class="d-title" x="510" y="52">2a. Text answer</text>
+                        <text class="d-sub" x="510" y="72">pandas agent calculates</text>
+                        <text class="d-sub" x="510" y="88">and explains in words</text>
+
+                        <rect class="d-box d-py" x="410" y="150" width="200" height="80" rx="8"/>
+                        <text class="d-title" x="510" y="182">2b. Chart answer</text>
+                        <text class="d-sub" x="510" y="202">pandas agent builds a table,</text>
+                        <text class="d-sub" x="510" y="218">then it becomes chart data</text>
+
+                        <rect class="d-box d-flask" x="655" y="85" width="150" height="80" rx="8"/>
+                        <text class="d-title" x="730" y="118">3. JSON reply</text>
+                        <text class="d-sub" x="730" y="138">text or chart data</text>
+
+                        <rect class="d-box d-browser" x="845" y="70" width="145" height="110" rx="8"/>
+                        <text class="d-title" x="917" y="100">4. Chat shows it</text>
+                        <text class="d-sub" x="917" y="120">formatted text or</text>
+                        <text class="d-sub" x="917" y="138">a chart; optional</text>
+                        <text class="d-sub" x="917" y="156">Add to Validate</text>
+
+                        <line class="d-arrow" x1="150" y1="125" x2="185" y2="125" marker-end="url(#arr2)"/>
+                        <line class="d-arrow" x1="365" y1="110" x2="410" y2="62" marker-end="url(#arr2)"/>
+                        <line class="d-arrow" x1="365" y1="140" x2="410" y2="188" marker-end="url(#arr2)"/>
+                        <text class="d-note" x="369" y="78">text</text>
+                        <text class="d-note" x="369" y="190">chart</text>
+                        <line class="d-arrow" x1="610" y1="62" x2="655" y2="110" marker-end="url(#arr2)"/>
+                        <line class="d-arrow" x1="610" y1="188" x2="655" y2="140" marker-end="url(#arr2)"/>
+                        <line class="d-arrow" x1="805" y1="125" x2="845" y2="125" marker-end="url(#arr2)"/>
+                    </svg>
+                    <figcaption>If anything fails (for example the model's steps do not produce a table), the reply is a short text message instead of a chart.</figcaption>
+                </figure>
+                <ol class="help-list">
+                    <li><strong>Planner</strong> &ndash; a few-shot prompt returns structured JSON: <code>steps</code> (plain-English pandas steps), <code>label</code> and
+                        <code>chart_type</code> (<code>bar</code>, <code>line</code>, <code>doughnut</code>, <code>scatter</code> or <code>text</code>).</li>
+                    <li><strong>Executor</strong> &ndash; <code>text</code> goes to <code>chat_with_df()</code>; any chart type runs a pandas agent whose last result must be a DataFrame.</li>
+                    <li><strong>Post-processing</strong> &ndash; <code>dataframe_sanitizer()</code> tidies the table and <code>gen_chartdata()</code> converts it to Chart.js JSON.</li>
+                    <li><strong>Browser</strong> &ndash; <code>chat_client.js</code> renders Markdown (sanitised) or draws the chart in the app's colour palette.</li>
+                </ol>
+                <p class="help-note help-note-warn"><i class="fas fa-triangle-exclamation"></i><strong>Important:</strong> the pandas agent executes model-generated Python on the server. Use it only with trusted users and data.</p>
+            </section>
+
+            <!-- ============ Data layer ============ -->
+            <section id="data-layer" class="help-section aud-t">
+                <h2><i class="fas fa-server"></i>Data layer</h2>
+                <div class="help-table-wrap">
+                <table class="help-table help-table-compact">
+                    <thead><tr><th>Store</th><th>Used for</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>database.db</code> (SQLite)</td><td>Tables <code>workforce</code> and <code>badges</code> feed the Data view, KPIs, the badge pillar chart and Ask Bot.</td><td>Other tables (<code>*_fake</code>, legacy, test) exist but are not offered in the UI.</td></tr>
+                        <tr><td><code>temp/validation_sheet.xlsx</code></td><td>Pre-computed validation results (sheets <code>workforce</code>, <code>badges</code>) read by <code>get_validation_json()</code>.</td><td>Percentages per column and category. Dummy data for now; nothing in the app writes it.</td></tr>
+                        <tr><td>Flask session cookie</td><td>Selected datasets and date range.</td><td>Signed with <code>app.secret_key</code>.</td></tr>
+                        <tr><td>Browser <code>localStorage</code></td><td>Pinned insights, key <code>le_pins_&lt;dataset&gt;</code>.</td><td>Per browser; not shared between users.</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <h3><i class="fas fa-chart-column"></i>Where each chart gets its numbers</h3>
+                <div class="help-table-wrap">
+                <table class="help-table help-table-compact">
+                    <thead><tr><th>Item</th><th>Source</th></tr></thead>
+                    <tbody>
+                        <tr><td>KPI cards (employees, records, features)</td><td>Live from the selected SQLite table</td></tr>
+                        <tr><td>Data Validation Stats bar chart</td><td><code>validation_sheet.xlsx</code></td></tr>
+                        <tr><td>Badge pillar doughnut</td><td>Live from the <code>badges</code> table</td></tr>
+                        <tr><td>Rank distribution, employee count over time, city Pareto, badge completion by month, top departments / badges, Misc match chart</td><td>Hard-coded sample values in <code>utilities/plotting.py</code> and the page scripts</td></tr>
+                        <tr><td>Gender analysis text</td><td>Static placeholder (the LLM call is switched off)</td></tr>
+                        <tr><td>Ask Bot answers and charts</td><td>Live: computed from the selected table</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <h3><i class="fas fa-code"></i>Helper modules</h3>
+                <ul class="help-list">
+                    <li><code>utilities/plotting.py</code> &ndash; builds the JSON consumed by Chart.js.</li>
+                    <li><code>utilities/langhelper.py</code> &ndash; Azure OpenAI client, planner, pandas agents, chart-data conversion.</li>
+                    <li><code>utilities/sqlite_connector.py</code> &ndash; connection helper and <code>push_to_sqlitedb()</code> to load a DataFrame.</li>
+                    <li><code>utilities/fakedata_generator.py</code> &ndash; Faker generators for test Workforce and Badges data.</li>
+                </ul>
+            </section>
+
+            <!-- ============ Frontend ============ -->
+            <section id="frontend" class="help-section aud-t">
+                <h2><i class="fas fa-laptop-code"></i>Frontend and browser storage</h2>
+                <div class="help-table-wrap">
+                <table class="help-table help-table-compact">
+                    <thead><tr><th>File</th><th>Role</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>templates/lay_side.html</code></td><td>Base layout: navbar, left dataset ribbon, right view ribbon block.</td></tr>
+                        <tr><td><code>templates/workspace.html</code> + <code>partials/</code></td><td>One page that includes the Data, Validate and Ask Bot panels for a dataset.</td></tr>
+                        <tr><td><code>js/workspace.js</code></td><td>Right ribbon: shows the chosen panel, updates <code>?view=</code>, re-measures tables and charts.</td></tr>
+                        <tr><td><code>js/validate_script.js</code></td><td>Draws the validation and analysis charts (Chart.js) from JSON injected by the server.</td></tr>
+                        <tr><td><code>js/chat_client.js</code>, <code>chat_format.js</code></td><td>Sends questions, renders sanitised Markdown or a chart, adds the Add to Validate button.</td></tr>
+                        <tr><td><code>js/pinboard.js</code></td><td>The Add to Validate dialog and the pinned cards (edit, move, remove) stored in <code>localStorage</code>.</td></tr>
+                        <tr><td><code>js/report_export.js</code></td><td>Builds the downloadable report: clones the Validate panel, turns each chart into an image, inlines a stylesheet.</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>Libraries (Bootstrap, jQuery, Chart.js, DataTables, Font Awesome, marked, DOMPurify) load from CDNs, so the app needs internet access. The downloaded
+                    report is the exception: it has no external dependencies.</p>
+            </section>
+
+            <!-- ============ Config ============ -->
+            <section id="config" class="help-section aud-t">
+                <h2><i class="fas fa-gear"></i>Configuration and running</h2>
+                <p>Create a <code>.env</code> file in the project root (never commit it). <code>langhelper.py</code> loads it automatically.</p>
+                <div class="help-table-wrap">
+                <table class="help-table help-table-compact">
+                    <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>AZURE_OPENAI_API_KEY</code></td><td>Key for the Azure OpenAI resource.</td></tr>
+                        <tr><td><code>AZURE_OPENAI_ENDPOINT</code></td><td>Resource endpoint URL.</td></tr>
+                        <tr><td><code>AZURE_OPENAI_DEPLOYMENT</code></td><td>Deployment name (must support tool calling).</td></tr>
+                        <tr><td><code>AZURE_OPENAI_API_VERSION</code></td><td>API version string.</td></tr>
+                        <tr><td><code>REQUESTS_CA_BUNDLE</code></td><td>Only behind a TLS-inspecting proxy: path to the corporate root certificate.</td></tr>
+                    </tbody>
+                </table>
+                </div>
+<pre class="help-code">python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py        # http://127.0.0.1:5001</pre>
+                <p>The app listens on port <strong>5001</strong> because port 5000 is taken by another program on the development machine. Run it from the project
+                    root: the database and workbook paths are relative.</p>
+            </section>
+
+            <!-- ============ Security ============ -->
+            <section id="security" class="help-section aud-t">
+                <h2><i class="fas fa-lock"></i>Security notes</h2>
+                <ul class="help-list">
+                    <li>Prototype settings: <code>app.secret_key</code> is hard-coded and <code>debug=True</code> is on. Move the key to an environment variable and turn debug off for any shared deployment.</li>
+                    <li>There is <strong>no login</strong>. Anyone who can reach the server can use it, including the AI assistant.</li>
+                    <li>The pandas agent runs generated Python on the server (<code>allow_dangerous_code</code>). Restrict access or run it in a sandbox before wider use.</li>
+                    <li>Dataset names are allow-listed for the page and session, but the table name sent to the AI routes is not yet validated server-side.</li>
+                    <li>Pinned HTML is sanitised (DOMPurify) when stored and again when shown; your own chat text is always escaped.</li>
+                    <li>Keep the Azure OpenAI key only in <code>.env</code> or a key vault.</li>
+                </ul>
+            </section>
+
+            <!-- ============ Limitations ============ -->
+            <section id="limitations" class="help-section">
+                <h2><i class="fas fa-triangle-exclamation"></i>Good to know</h2>
+                <ul class="help-list help-list-icons">
+                    <li><i class="fas fa-flask"></i><strong>Prototype data.</strong> Several charts use sample values (see <a href="#data-layer">the data layer</a> for the list). Treat them as layout previews, not findings.</li>
+                    <li><i class="fas fa-calendar-days"></i><strong>Date range.</strong> It is recorded and printed on the report, but it does not yet filter the data.</li>
+                    <li><i class="fas fa-thumbtack"></i><strong>Pinned cards live in your browser.</strong> Clearing browser data, or using another browser or computer, removes them. Download the report to keep a copy.</li>
+                    <li><i class="fas fa-robot"></i><strong>AI answers can be wrong.</strong> Check important numbers against the Data view.</li>
+                    <li><i class="fas fa-wifi"></i><strong>Internet needed.</strong> The app loads its page libraries from the web.</li>
+                </ul>
+            </section>
+
+            <!-- ============ Glossary ============ -->
+            <section id="glossary" class="help-section">
+                <h2><i class="fas fa-book"></i>Glossary</h2>
+                <dl class="help-glossary">
+                    <dt><i class="fas fa-id-badge"></i>EmpID</dt><dd>Unique employee identifier; the key that links datasets.</dd>
+                    <dt><i class="fas fa-table"></i>Dataset</dt><dd>A table the app can show: Workforce or Badges.</dd>
+                    <dt><i class="fas fa-clipboard-check"></i>Validation</dt><dd>Checking each column for missing, malformed or out-of-range values.</dd>
+                    <dt><i class="fas fa-bars"></i>Ribbon</dt><dd>The vertical bars at the edges of the workspace: left for datasets, right for views.</dd>
+                    <dt><i class="fas fa-thumbtack"></i>Pinned insight</dt><dd>An Ask Bot answer saved as a card on the Validate page.</dd>
+                    <dt><i class="fas fa-diagram-project"></i>Planner / pandas agent</dt><dd>The two AI steps behind Ask Bot: one decides what to compute, the other computes it.</dd>
+                    <dt><i class="fas fa-cloud"></i>Azure OpenAI</dt><dd>The hosted language model service the assistant uses.</dd>
+                    <dt><i class="fas fa-chart-column"></i>Chart.js</dt><dd>The browser library that draws the charts.</dd>
+                </dl>
+            </section>
+
+            <p class="help-back"><a href="{{ url_for('hometest') }}"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+    <script src="{{ url_for('static', filename='js/help.js') }}"></script>
+{% endblock %}

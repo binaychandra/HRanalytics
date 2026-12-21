@@ -1,0 +1,14 @@
+<!-- Data view: the selected dataset as a searchable, sortable table (included by workspace.html) -->
+<div class="data-page">
+    <div class="data-toolbar">
+        <span class="data-toolbar-label"><i class="fas fa-table"></i> {{ dataset_label }}</span>
+        <span class="data-toolbar-meta">{{ table_info['n_rows'] }} rows &middot; {{ table_info['n_cols'] }} columns</span>
+        <button type="button" class="btn btn-light data-toolbar-download" id="downloadBtn">
+            <i class="fas fa-download mr-2"></i> Download All
+        </button>
+    </div>
+
+    <div class="data-table-wrap">
+        {{ table_html | safe }} <!-- The "safe" filter is used to render the HTML content as-is -->
+    </div>
+</div>

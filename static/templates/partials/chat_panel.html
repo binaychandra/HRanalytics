@@ -1,0 +1,60 @@
+<!-- Ask Bot view: chat about the selected dataset (included by workspace.html). Behaviour lives in chat_client.js -->
+<div class="chat-panel" id="sidechatpanel" data-table="{{ dataset }}">
+    <div class="msger-header">
+        <span class="msger-title"><i class="fas fa-robot"></i>HRAnalyticsBot</span>
+        <span class="msger-subject">Asking about: <strong>{{ dataset_label }}</strong></span>
+    </div>
+
+    <div class="chat-container" aria-live="polite">
+        <div class="bot-message">
+            <div class="bot-icon"></div>
+            <div class="bot-message-bubble">
+                Ask any question about the <strong>{{ dataset_label }}</strong> data, or ask for a chart!
+            </div>
+        </div>
+    </div>
+
+    {% set suggestions = {
+        'workforce': [
+            'How many employees are in each department? Show as a table.',
+            'Show a bar chart of employee count by department.',
+            'Show a doughnut chart of attrition.',
+            'What is the average monthly income by job role?',
+            'What is the average age by department?',
+            'Show a bar chart of attrition count by department.',
+            'How does overtime relate to attrition? Show as a table.',
+            'Show a doughnut chart of employees by gender.'
+        ],
+        'badges': [
+            'Show a doughnut chart of badges by pillar.',
+            'How many badges are in each status? Show as a table.',
+            'Show a bar chart of badge count by country.',
+            'What are the top 10 badge titles by count? Show as a table.',
+            'Show a bar chart of badge count by service line.',
+            'How many unique employees hold a badge in each domain?',
+            'Show a bar chart of badge count by badge type.'
+        ]
+    }.get(dataset, []) %}
+    {% if suggestions %}
+    <div class="chat-suggest" id="chatSuggest">
+        <div class="chat-suggest-head">
+            <span><i class="fas fa-lightbulb"></i>Try asking</span>
+            <button type="button" class="chat-suggest-toggle" aria-expanded="true" aria-controls="chatSuggestList">
+                <i class="fas fa-chevron-down"></i><span>Hide</span>
+            </button>
+        </div>
+        <div class="chat-suggest-list" id="chatSuggestList">
+            {% for question in suggestions %}
+            <button type="button" class="chat-suggest-btn" data-question="{{ question }}" title="Click to load this question, then press send">{{ question }}</button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <form class="msger-inputarea" method="POST">
+        <div class="msger-input">
+            <input type="text" id="textInput" autocomplete="off" placeholder="Enter your message...">
+            <button type="submit" class="msger-send-btn" aria-label="Send"></button>
+        </div>
+    </form>
+</div>

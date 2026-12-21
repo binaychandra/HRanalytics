@@ -1,0 +1,14 @@
+# Only send the application and its runtime data to Docker.
+**
+!requirements.txt
+!app.py
+!database.db
+!utilities/*.py
+!static/**
+!temp/validation_sheet.xlsx
+
+**/.env*
+**/.DS_Store
+**/__pycache__/
+**/*.py[cod]
+**/*.log

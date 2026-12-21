@@ -1,0 +1,58 @@
+{% extends 'lay_side.html' %}
+
+{% block css %}
+    <!-- Add any additional CSS specific to home.html here -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/home_style.css') }}">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+{% endblock %}
+
+{% block content %}
+    <!-- Centered card: illustration on the left, filters on the right (stacked on small screens) -->
+    <div class="home-wrapper">
+        <div class="home-card">
+            <div class="home-hero" role="img" aria-label="HR analytics illustration"
+                 style="background-image: url('{{ url_for('static', filename='images/labormarket.jpeg') }}');"></div>
+            <div class="home-form">
+                <h2 class="home-title">User Input Page</h2>
+                <p>Please select the date range and the dataset(s) below. EmpIDs extracted from workforce data would be used to get the other dataset.</p>
+                <form method="POST" id="home-form">
+                  <div class="form-group">
+                    <label for="reportrange">Date Range</label>
+                    <div id="reportrange" class="form-control date-range-box">
+                        <i class="fa fa-calendar"></i>&nbsp;
+                        <input type="hidden" name="calendar_value">
+                        <span></span>
+                        <i class="fa fa-caret-down date-range-caret"></i>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="d-block">Dataset(s)</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input dataset-checkbox" type="checkbox" id="chk_workforce" name="tbl_selected" value="workforce" checked>
+                        <label class="form-check-label" for="chk_workforce">Workforce</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input dataset-checkbox" type="checkbox" id="chk_badges" name="tbl_selected" value="badges" checked>
+                        <label class="form-check-label" for="chk_badges">Badges</label>
+                    </div>
+                    <div id="dataset-error" class="text-danger small" style="display:none;">Please select at least one dataset.</div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+                <a class="home-help-link" href="{{ url_for('help_page') }}">
+                    <i class="fas fa-circle-question"></i> Need help? See the documentation and architecture
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript %}
+    <!-- Libraries must load before home_script.js so the date range picker can initialise -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/min/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/daterangepicker@3.1.0/daterangepicker.min.js"></script>
+    <script src="{{url_for('static', filename='js/home_script.js')}}"></script>
+{% endblock %}
